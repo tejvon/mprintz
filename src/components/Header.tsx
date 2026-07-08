@@ -11,9 +11,9 @@ export default function Header() {
   return (
     <header className="sticky top-0 z-50 border-b border-border bg-paper/95 backdrop-blur supports-[backdrop-filter]:bg-paper/80">
       <div className="mx-auto flex max-w-6xl items-center justify-between px-5 py-4">
-        <Link href="/" className="flex items-baseline gap-1">
-          <span className="font-heading text-xl font-extrabold tracking-tight text-navy">
-            M PRINTZ
+        <Link href="/" className="flex items-baseline gap-2">
+          <span className="font-heading text-xl font-extrabold tracking-tight">
+            <span className="text-pink">M</span><span className="text-orange">PRINTZ</span>
           </span>
         </Link>
 
@@ -39,7 +39,7 @@ export default function Header() {
           </a>
           <Link
             href="/quote"
-            className="rounded-md bg-orange px-4 py-2 text-sm font-semibold text-white shadow-sm transition hover:bg-orange-dark"
+            className="rounded-md bg-pink px-4 py-2 text-sm font-semibold text-white shadow-sm transition hover:bg-pink/90"
           >
             Get Free Quote
           </Link>
@@ -73,7 +73,7 @@ export default function Header() {
             <Link
               href="/quote"
               onClick={() => setOpen(false)}
-              className="rounded-md bg-orange px-4 py-2 text-center text-sm font-semibold text-white"
+              className="rounded-md bg-pink px-4 py-2 text-center text-sm font-semibold text-white"
             >
               Get Free Quote
             </Link>

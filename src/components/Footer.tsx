@@ -7,10 +7,11 @@ export default function Footer() {
     <footer className="bg-navy text-white/80">
       <div className="mx-auto grid max-w-6xl gap-10 px-5 py-12 md:grid-cols-3">
         <div>
-          <div className="font-heading text-lg font-extrabold text-white">M PRINTZ</div>
+          <div className="font-heading text-lg font-extrabold text-white">
+            <span className="text-pink">M</span><span className="text-orange">PRINTZ</span>
+          </div>
           <p className="mt-3 max-w-xs text-sm">
-            Whitefield&#x2019;s premium printing partner for businesses, startups, schools, and
-            institutions since {business.since}.
+            Your one-stop solution for all printing, branding, signage and promotional needs. Delivering premium quality and on-time delivery since {business.since}.
           </p>
         </div>
 
@@ -35,12 +36,15 @@ export default function Footer() {
             Contact
           </div>
           <div className="mt-3 flex flex-col gap-2 text-sm">
-            <a href={business.phoneHref} className="flex items-center gap-2 hover:text-orange">
+            <a href={business.phoneHref} className="flex items-center gap-2 hover:text-pink">
               <Phone size={15} /> {business.phoneDisplay}
+            </a>
+            <a href={`tel:${business.secondaryPhone}`} className="flex items-center gap-2 hover:text-pink">
+              <Phone size={15} /> {business.secondaryPhone}
             </a>
             <a
               href={`mailto:${business.email}`}
-              className="flex items-center gap-2 hover:text-orange"
+              className="flex items-center gap-2 hover:text-pink"
             >
               <Mail size={15} /> {business.email}
             </a>
