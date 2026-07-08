@@ -7,7 +7,7 @@ export function PrimaryCTAGroup() {
     <div className="flex flex-col gap-3 sm:flex-row">
       <Link
         href="/quote"
-        className="rounded-md bg-orange px-6 py-3 text-center text-sm font-semibold text-white shadow-sm transition hover:bg-orange-dark"
+        className="rounded-md bg-pink px-6 py-3 text-center text-sm font-semibold text-white shadow-md transition hover:bg-pink/90"
       >
         Get Free Quote
       </Link>
@@ -42,7 +42,7 @@ export function FinalCTAButtons() {
       </a>
       <Link
         href="/quote"
-        className="flex items-center justify-center gap-2 rounded-md bg-orange px-6 py-3 text-sm font-semibold text-white transition hover:bg-orange-dark"
+        className="flex items-center justify-center gap-2 rounded-md bg-pink px-6 py-3 text-sm font-semibold text-white transition hover:bg-pink/90"
       >
         Request Quote
       </Link>

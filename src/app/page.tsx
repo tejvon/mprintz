@@ -24,7 +24,12 @@ export default function Home() {
         <div className="mx-auto grid max-w-6xl items-center gap-12 px-5 py-20 md:grid-cols-2 md:py-28">
           <div>
             <h1 className="font-heading text-4xl font-extrabold leading-tight sm:text-5xl">
-              Print That Makes Your Brand Impossible To Ignore
+              <span className="text-blue">Printing Solutions</span>
+              <br />
+              <span className="text-pink">That Speak</span>
+              <span className="text-orange"> For</span>
+              <br />
+              <span className="text-yellow">Your Brand</span>
             </h1>
             <p className="mt-5 max-w-md text-white/70">{business.tagline}</p>
             <div className="mt-8">
@@ -54,14 +59,14 @@ export default function Home() {
           {flagshipServices.map((s) => (
             <div
               key={s.slug}
-              className="flex flex-col gap-4 rounded-xl border-2 border-orange/30 bg-surface p-6 shadow-sm"
+              className="flex flex-col gap-4 rounded-xl border-2 border-pink/30 bg-surface p-6 shadow-sm transition hover:border-pink/60 hover:shadow-md"
             >
-              <div className="flex h-11 w-11 items-center justify-center rounded-lg bg-navy text-orange">
+              <div className="flex h-11 w-11 items-center justify-center rounded-lg bg-navy text-pink">
                 <Icon name={s.icon} size={22} />
               </div>
               <div>
                 <h3 className="font-heading text-lg font-bold text-navy">{s.name}</h3>
-                <p className="mt-1 text-sm font-medium text-orange-dark">{s.benefit}</p>
+                <p className="mt-1 text-sm font-medium text-pink">{s.benefit}</p>
                 <p className="mt-2 text-sm text-muted">{s.description}</p>
               </div>
             </div>
@@ -120,13 +125,16 @@ export default function Home() {
           subtitle="Built to remove every reason to hesitate before you commit."
         />
         <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {whyChooseUs.map((item) => (
-            <div key={item.title} className="flex flex-col gap-3 rounded-xl border border-border p-6">
-              <Icon name={item.icon} size={22} className="text-orange" />
-              <h3 className="font-heading text-base font-bold text-navy">{item.title}</h3>
-              <p className="text-sm text-muted">{item.detail}</p>
-            </div>
-          ))}
+          {whyChooseUs.map((item, idx) => {
+            const colors = ["text-pink", "text-orange", "text-blue", "text-yellow", "text-purple"];
+            return (
+              <div key={item.title} className="flex flex-col gap-3 rounded-xl border border-border p-6 transition hover:border-pink/50 hover:shadow-md">
+                <Icon name={item.icon} size={22} className={colors[idx % colors.length]} />
+                <h3 className="font-heading text-base font-bold text-navy">{item.title}</h3>
+                <p className="text-sm text-muted">{item.detail}</p>
+              </div>
+            );
+          })}
         </div>
       </section>
 
@@ -154,7 +162,7 @@ export default function Home() {
             </ul>
             <Link
               href="/contact"
-              className="mt-8 inline-block rounded-md bg-orange px-6 py-3 text-sm font-semibold text-white hover:bg-orange-dark"
+              className="mt-8 inline-block rounded-md bg-pink px-6 py-3 text-sm font-semibold text-white hover:bg-pink/90"
             >
               Talk To Our Corporate Team
             </Link>

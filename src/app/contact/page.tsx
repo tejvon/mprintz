@@ -5,7 +5,8 @@ import ContactForm from "@/components/ContactForm";
 import { business } from "@/lib/data";
 
 export const metadata: Metadata = {
-  title: "Contact | M Printz",
+  title: "Contact MPRINTZ | Get Your Quote Today",
+  description: "Get in touch with MPRINTZ for printing solutions. Call, WhatsApp, email, or visit us. We reply within hours.",
 };
 
 export default function ContactPage() {
@@ -14,11 +15,16 @@ export default function ContactPage() {
       <section className="bg-navy py-16 text-center text-white">
         <div className="mx-auto max-w-2xl px-5">
           <div className="mb-2 text-sm font-semibold uppercase tracking-wide text-orange">
-            Contact
+            Let's Talk
           </div>
-          <h1 className="font-heading text-4xl font-extrabold">Let&#x2019;s Talk Print</h1>
+          <h1 className="font-heading text-4xl font-extrabold">
+            <span className="text-orange">Let&apos;s Print</span>
+            <br />
+            <span className="text-pink">Something Great</span>
+            <span className="text-blue"> Together</span>
+          </h1>
           <p className="mt-3 text-white/70">
-            Fastest reply: WhatsApp or call. Prefer email? Use the form below.
+            Have a project in mind? We&apos;d love to hear from you. Let&apos;s create something amazing.
           </p>
         </div>
       </section>
@@ -31,7 +37,7 @@ export default function ContactPage() {
               href={business.whatsappHref}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center gap-3 rounded-lg border border-border p-4 hover:border-orange"
+              className="flex items-center gap-3 rounded-lg border border-border p-4 transition hover:border-pink hover:bg-pink/5"
             >
               <MessageCircle className="text-[#25D366]" />
               <div>
@@ -41,22 +47,22 @@ export default function ContactPage() {
             </a>
             <a
               href={business.phoneHref}
-              className="flex items-center gap-3 rounded-lg border border-border p-4 hover:border-orange"
+              className="flex items-center gap-3 rounded-lg border border-border p-4 transition hover:border-pink hover:bg-pink/5"
             >
               <Phone className="text-navy" />
               <div>
                 <div className="text-sm font-semibold text-navy">{business.phoneDisplay}</div>
-                <div className="text-xs text-muted">Mon&#8211;Sat, 9am&#8211;7pm</div>
+                <div className="text-xs text-muted">Mon–Sat, 9:30 AM – 7:30 PM</div>
               </div>
             </a>
             <a
               href={`mailto:${business.email}`}
-              className="flex items-center gap-3 rounded-lg border border-border p-4 hover:border-orange"
+              className="flex items-center gap-3 rounded-lg border border-border p-4 transition hover:border-pink hover:bg-pink/5"
             >
               <Mail className="text-navy" />
               <div>
                 <div className="text-sm font-semibold text-navy">{business.email}</div>
-                <div className="text-xs text-muted">For quotes &amp; partnerships</div>
+                <div className="text-xs text-muted">For quotes & partnerships</div>
               </div>
             </a>
             <div className="flex items-center gap-3 rounded-lg border border-border p-4">

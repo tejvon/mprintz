@@ -6,7 +6,8 @@ import { FinalCTAButtons } from "@/components/CTAButtons";
 import { services } from "@/lib/data";
 
 export const metadata: Metadata = {
-  title: "Services | M Printz",
+  title: "Services | MPRINTZ - Printing Solutions",
+  description: "Explore our comprehensive printing services from business cards to large format printing. MPRINTZ delivers quality you can trust.",
 };
 
 export default function ServicesPage() {
@@ -18,7 +19,11 @@ export default function ServicesPage() {
             Services
           </div>
           <h1 className="font-heading text-4xl font-extrabold">
-            Printing Solutions For Every Stage Of Your Business
+            <span className="text-blue">Printing</span>
+            <span className="text-pink"> Solutions</span>
+            <br />
+            <span className="text-orange">That Speak</span>
+            <span className="text-yellow"> For Your Brand</span>
           </h1>
         </div>
       </section>
@@ -29,29 +34,32 @@ export default function ServicesPage() {
           subtitle="Flagship corporate services, plus everyday print essentials."
         />
         <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {services.map((s) => (
-            <div
-              key={s.slug}
-              className={`flex flex-col gap-4 rounded-xl border p-6 shadow-sm ${
-                s.flagship ? "border-2 border-orange/30 bg-surface" : "border-border bg-paper"
-              }`}
-            >
-              <div className="flex h-11 w-11 items-center justify-center rounded-lg bg-navy text-orange">
-                <Icon name={s.icon} size={22} />
-              </div>
-              <div>
-                <h3 className="font-heading text-lg font-bold text-navy">{s.name}</h3>
-                <p className="mt-1 text-sm font-medium text-orange-dark">{s.benefit}</p>
-                <p className="mt-2 text-sm text-muted">{s.description}</p>
-              </div>
-              <Link
-                href="/quote"
-                className="mt-auto text-sm font-semibold text-navy underline-offset-4 hover:underline"
+          {services.map((s, idx) => {
+            const colors = ["text-pink", "text-orange", "text-blue", "text-yellow", "text-purple"];
+            return (
+              <div
+                key={s.slug}
+                className={`flex flex-col gap-4 rounded-xl border p-6 shadow-sm transition hover:shadow-md ${
+                  s.flagship ? "border-2 border-pink/30 bg-surface" : "border-border bg-paper hover:border-pink/30"
+                }`}
               >
-                Request a quote &#8594;
-              </Link>
-            </div>
-          ))}
+                <div className="flex h-11 w-11 items-center justify-center rounded-lg bg-navy" style={{color: s.flagship ? 'var(--color-pink)' : 'var(--color-blue)'}}>
+                  <Icon name={s.icon} size={22} />
+                </div>
+                <div>
+                  <h3 className="font-heading text-lg font-bold text-navy">{s.name}</h3>
+                  <p className="mt-1 text-sm font-medium text-pink">{s.benefit}</p>
+                  <p className="mt-2 text-sm text-muted">{s.description}</p>
+                </div>
+                <Link
+                  href="/quote"
+                  className="mt-auto text-sm font-semibold text-pink underline-offset-4 hover:underline"
+                >
+                  Request a quote &#8594;
+                </Link>
+              </div>
+            );
+          })}
         </div>
       </section>
 
